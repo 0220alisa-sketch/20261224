@@ -48,7 +48,7 @@ body.title-mode canvas { display: none !important; }
 #title-screen #settings-btn { left: 48%; top: 55%; width: 27%; height: 14%; }
 #title-screen #fs-title-btn { left: 48%; top: 71%; width: 27%; height: 14%; }
 @media (max-width: 820px) {
-  #title-screen:not(.hidden) { background-size: auto 100%; }
+  #title-screen:not(.hidden) { background-size: cover; background-position: center 48%; }
   #title-screen #start-btn { left: 45%; top: 38%; width: 42%; height: 15%; }
   #title-screen #settings-btn { left: 46%; top: 55%; width: 36%; height: 14%; }
   #title-screen #fs-title-btn { left: 46%; top: 71%; width: 36%; height: 14%; }
