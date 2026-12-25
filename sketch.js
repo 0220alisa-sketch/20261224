@@ -40,7 +40,7 @@ const INTRO_ASSET_PATHS = {
   fallHero: 'assets/girl_fall.png',
   dizzyHero: 'assets/girl3.png',
   guideGirl: 'assets/girl2.png',
-  bustHero: 'assets/bust_hero.png',
+  bustHero: 'assets/girl_happy.png',
   bustGuide: 'assets/bust_guide.png',
   bustKeeper: 'assets/bust_keeper.png'
 };
@@ -61,15 +61,15 @@ const STAGE_MONSTER_CONFIG = {
     name: '吉他妖怪',
     normal: 'assets/guitar.png',
     down: 'assets/guitar1.png',
-    attack: 'assets/guitar2.png',
-    run: 'assets/guitar2.png'
+    attack: 'assets/guitar1.png',
+    run: 'assets/guitar1.png'
   },
   1: {
     key: 'piano',
     name: '鋼琴妖怪',
     normal: 'assets/piano.png',
     down: 'assets/piano1.png',
-    attack: 'assets/piano2.png',
+    attack: 'assets/piano1.png',
     run: 'assets/piano_run.png'
   },
   2: {
@@ -77,7 +77,7 @@ const STAGE_MONSTER_CONFIG = {
     name: '小喇叭妖怪',
     normal: 'assets/trumpet.png',
     down: 'assets/trumpet1.png',
-    attack: 'assets/trumpet2.png',
+    attack: 'assets/trumpet1.png',
     run: 'assets/trumpet_run.png'
   }
 };
@@ -157,7 +157,7 @@ const MAGIC_SHOP_CONFIG = {
 
 const FAIRY_MONSTER_META = {
   piano:   { name: '鋼琴妖怪',   baseImg: 'piano',   altImg: 'piano1',   line: '琴鍵咬人可不賠醫藥費喔，敢不敢彈對我一個和弦？' },
-  guitar:  { name: '吉他妖怪',   baseImg: 'guitar',  altImg: 'guitar2',  line: '音量開到最大就對了，雪地裡的安靜由我來打破！' },
+  guitar:  { name: '吉他妖怪',   baseImg: 'guitar',  altImg: 'guitar1',  line: '音量開到最大就對了，雪地裡的安靜由我來打破！' },
   trumpet: { name: '小喇叭妖怪', baseImg: 'trumpet', altImg: 'trumpet1', line: '嘟——！這記高音有沒有把你的帽子吹飛啊？' },
   drumset: { name: '爵士鼓妖怪', baseImg: 'drumset', altImg: 'drumset1', line: '節拍一亂我就敲爆你的五線譜，跟得上就來！' }
 };
@@ -385,7 +385,7 @@ function drawTitleBackdrop(t) {
   drawTitleGirlsLeft(t);
 }
 
-function preload() {
+function loadGameAssets() {
   if (typeof loadSound === 'function') {
     bgmSound = loadSound(
       'assets/bgm.mp3',
@@ -402,7 +402,7 @@ function preload() {
   imgHeroFall = loadImage(INTRO_ASSET_PATHS.fallHero, () => {}, () => {});
   imgHeroDizzy = loadImage(INTRO_ASSET_PATHS.dizzyHero, () => {}, () => {});
   imgGuideGirl2 = loadImage(INTRO_ASSET_PATHS.guideGirl, () => {}, () => {});
-  imgGuitarEvil = loadImage('assets/guitar2.png', () => {}, () => {
+  imgGuitarEvil = loadImage('assets/guitar1.png', () => {}, () => {
     imgGuitarEvil = loadImage('assets/guitar1.png', () => {}, () => {});
   });
   imgShopKeeper = loadImage(ITEM_ASSET_PATHS.keeper, () => {}, () => {});
@@ -420,20 +420,21 @@ function preload() {
 
   fairyImgs.trumpet    = loadImage('assets/trumpet.png', () => {}, () => {});
   fairyImgs.trumpet1   = loadImage('assets/trumpet1.png', () => {}, () => {});
-  fairyImgs.trumpet2   = loadImage('assets/trumpet2.png', () => {}, () => {});
+  fairyImgs.trumpet2   = loadImage('assets/trumpet1.png', () => {}, () => {});
   fairyImgs.trumpetRun = loadImage('assets/trumpet_run.png', () => {}, () => {});
   fairyImgs.guitar     = loadImage('assets/guitar.png', () => {}, () => {});
   fairyImgs.guitar1    = loadImage('assets/guitar1.png', () => {}, () => {});
-  fairyImgs.guitar2    = loadImage('assets/guitar2.png', () => {}, () => {});
+  fairyImgs.guitar2    = loadImage('assets/guitar1.png', () => {}, () => {});
   fairyImgs.piano      = loadImage('assets/piano.png', () => {}, () => {});
   fairyImgs.piano1     = loadImage('assets/piano1.png', () => {}, () => {});
-  fairyImgs.piano2     = loadImage('assets/piano2.png', () => {}, () => {});
+  fairyImgs.piano2     = loadImage('assets/piano1.png', () => {}, () => {});
   fairyImgs.pianoRun   = loadImage('assets/piano_run.png', () => {}, () => {});
   fairyImgs.drumset    = loadImage('assets/drumset.png', () => {}, () => {});
   fairyImgs.drumset1   = loadImage('assets/drumset1.png', () => {}, () => {});
 }
 
 function setup() {
+  loadGameAssets();
   const cnv = createCanvas(windowWidth, windowHeight);
   cnv.style('position', 'fixed'); cnv.style('top', '0'); cnv.style('left', '0'); cnv.style('z-index', '1');
   noSmooth();
@@ -957,7 +958,7 @@ function setHumanAvatar(imgEl, kind = 'hero') {
   } else if (kind === 'keeper') {
     applyBustAvatar(imgEl, [INTRO_ASSET_PATHS.bustKeeper, 'assets/bust_keeper.png', 'bust_keeper.png']);
   } else {
-    applyBustAvatar(imgEl, [INTRO_ASSET_PATHS.bustHero, 'assets/bust_hero.png', 'bust_hero.png']);
+    applyBustAvatar(imgEl, [INTRO_ASSET_PATHS.bustHero, 'assets/girl_happy.png', 'girl_happy.png']);
   }
 }
 
@@ -975,7 +976,7 @@ function createIntroStoryUI() {
       <div id="intro-dlg-text" style="font-size:1.15rem;line-height:1.72;min-height:58px;margin:4px 0 16px;"></div>
       <div style="display:flex;justify-content:flex-end;gap:10px;">
         <button id="intro-dlg-prev" style="cursor:pointer;font-weight:800;color:#f3f4f6;background:rgba(17,24,39,0.75);border:1.5px solid rgba(242,181,212,0.65);border-radius:999px;padding:7px 16px;">上一句</button>
-        <button id="intro-dlg-next" style="cursor:pointer;font-weight:900;color:#1f2937;background:linear-gradient(90deg,#ffe08a 0%,#f2b5d4 100%);border:none;border-radius:999px;padding:8px 22px;">下一句（Enter）</button>
+        <button id="intro-dlg-next" style="cursor:pointer;font-weight:900;color:#1f2937;background:linear-gradient(90deg,#ffe08a 0%,#f2b5d4 100%);border:none;border-radius:999px;padding:8px 22px;">下一句</button>
       </div>
     </div>
   `;
@@ -1015,7 +1016,7 @@ function renderIntroStoryDialogue() {
   document.getElementById('intro-dlg-speaker').innerText = playerNickname;
   document.getElementById('intro-dlg-text').innerText = line.text;
   document.getElementById('intro-dlg-prev').style.display = introStory.dialogueIdx > 0 ? 'inline-block' : 'none';
-  document.getElementById('intro-dlg-next').innerText = introStory.dialogueIdx === INTRO_SNOW_DIALOGUES.length - 1 ? '往前衝！（Enter）' : '下一句（Enter）';
+  document.getElementById('intro-dlg-next').innerText = introStory.dialogueIdx === INTRO_SNOW_DIALOGUES.length - 1 ? '往前衝！' : '下一句';
   document.getElementById('intro-dialogue-box').style.display = 'block';
 }
 
@@ -1047,7 +1048,7 @@ function applyIntroTourFocus() {
   }
   document.getElementById('intro-dlg-text').innerText = step.text;
   document.getElementById('intro-dlg-prev').style.display = introTour.stepIdx > 0 ? 'inline-block' : 'none';
-  document.getElementById('intro-dlg-next').innerText = introTour.stepIdx === INTRO_TOUR_STEPS.length - 1 ? '開始冒險（Enter）' : '下一句（Enter）';
+  document.getElementById('intro-dlg-next').innerText = introTour.stepIdx === INTRO_TOUR_STEPS.length - 1 ? '開始冒險' : '下一句';
   document.getElementById('intro-dialogue-box').style.display = 'block';
 }
 
@@ -1387,7 +1388,7 @@ function createRhythmOverlay() {
       </div>
       <div id="rhythm-monster-wrap">
         <div id="rhythm-chase-meter">追擊距離：安全</div>
-        <img id="rhythm-monster-img" src="assets/guitar2.png" alt="追擊妖怪" />
+        <img id="rhythm-monster-img" src="assets/guitar1.png" alt="追擊妖怪" />
       </div>
       <img id="rhythm-fire-fx" src="assets/fire.png" alt="攻擊特效" style="display:none;position:absolute;left:0;top:0;width:180px;height:180px;object-fit:contain;pointer-events:none;z-index:14;filter:drop-shadow(0 0 18px rgba(255,140,40,0.95));" />
     </div>
@@ -1416,7 +1417,7 @@ function createRhythmOverlay() {
           <div style="font-size:1.38rem;font-weight:900;color:#ffe08a;margin-bottom:12px;text-align:center;">🎵 操作說明</div>
           <ul style="margin:0 0 14px;padding-left:20px;line-height:1.82;font-size:0.98rem;">
             <li><b>通關條件</b>：本關至少拿到 <b>25 個音樂靈感</b> 才算通關，未達標需再玩一次！</li>
-            <li><b>操作說明</b>：使用 <b>← ↓ ↑ →</b> 或 <b>WASD</b> 接音符，每關固定穿插 <b>3 題音樂問答</b>。</li>
+            <li><b>操作說明</b>：點擊畫面下方的 <b>← ↓ ↑ →</b> 接音符，每關固定穿插 <b>3 題音樂問答</b>。</li>
             <li><b>獎懲機制</b>：答對進入「黃金時刻 3 秒（分數 ×2）」；答錯觸發「懲罰 3 秒（1.5× 追趕）」與雪花提示。</li>
           </ul>
           <div id="rhythm-intro-cheer" style="text-align:center;font-size:1.08rem;font-weight:900;color:#ff8fab;margin-bottom:18px;">加油，打倒吉他妖怪！</div>
@@ -1519,7 +1520,7 @@ function ensureRhythmOpeningUI() {
   layer.innerHTML = `
     <div style="position:absolute;left:50%;bottom:26px;transform:translateX(-50%);width:min(92vw,860px);background:rgba(24,32,58,0.97);border:3px solid #ffe08a;border-radius:20px;padding:22px 26px 18px;color:#fff8f0;">
       <div style="position:absolute;left:20px;bottom:calc(100% + 4px);width:156px;height:142px;pointer-events:none;background:transparent;">
-        <img id="rhythm-op-avatar" src="assets/bust_hero.png" alt="對話頭像" style="display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.45));" />
+        <img id="rhythm-op-avatar" src="assets/girl_happy.png" alt="對話頭像" style="display:block;width:100%;height:100%;object-fit:contain;object-position:center bottom;image-rendering:pixelated;filter:drop-shadow(0 6px 12px rgba(0,0,0,0.45));" />
       </div>
       <div id="rhythm-op-speaker" style="color:#ffe08a;font-size:1.18rem;font-weight:900;margin-bottom:6px;">居民</div>
       <div id="rhythm-op-text" style="font-size:1.1rem;line-height:1.65;min-height:52px;margin-bottom:14px;"></div>
@@ -2057,7 +2058,7 @@ function createFairyDialogueUI() {
       <div id="fairy-dlg-text" style="font-size:1.12rem;line-height:1.65;min-height:52px;margin-bottom:14px;"></div>
       <div style="display:flex;justify-content:space-between;">
         <button id="fairy-dlg-close" style="cursor:pointer;padding:7px 18px;border-radius:999px;border:1.5px solid #bde0fe;background:transparent;color:#bde0fe;font-weight:800;">離開</button>
-        <button id="fairy-dlg-next" style="cursor:pointer;padding:8px 20px;border-radius:999px;border:none;background:#ffe08a;color:#162238;font-weight:900;">繼續 (E / Enter)</button>
+        <button id="fairy-dlg-next" style="cursor:pointer;padding:8px 20px;border-radius:999px;border:none;background:#ffe08a;color:#162238;font-weight:900;touch-action:manipulation;">繼續</button>
       </div>
     </div>
   `;
@@ -2135,7 +2136,7 @@ function createShopUI() {
         <div id="shop-dlg-text" style="font-size:1.12rem;line-height:1.7;min-height:56px;margin-bottom:14px;"></div>
         <div style="display:flex;justify-content:flex-end;gap:10px;">
           <button id="shop-dlg-prev" style="cursor:pointer;padding:7px 16px;border-radius:999px;border:1.5px solid #f2b5d4;background:transparent;color:#fff;font-weight:800;">上一句</button>
-          <button id="shop-dlg-next" style="cursor:pointer;padding:8px 22px;border-radius:999px;border:none;background:linear-gradient(90deg,#ffe08a,#f2b5d4);color:#1f2937;font-weight:900;">下一句（Enter）</button>
+          <button id="shop-dlg-next" style="cursor:pointer;padding:8px 22px;border-radius:999px;border:none;background:linear-gradient(90deg,#ffe08a,#f2b5d4);color:#1f2937;font-weight:900;touch-action:manipulation;">下一句</button>
         </div>
       </div>
     `;
@@ -2164,7 +2165,7 @@ function renderShopDialogue() {
   document.getElementById('shop-dlg-speaker').innerText = d.who === 'hero' ? playerNickname : d.speaker;
   document.getElementById('shop-dlg-text').innerText = d.text;
   document.getElementById('shop-dlg-prev').style.display = shopDialogueIndex > 0 ? 'inline-block' : 'none';
-  document.getElementById('shop-dlg-next').innerText = shopDialogueIndex === list.length - 1 ? '結束（Enter）' : '下一句（Enter）';
+  document.getElementById('shop-dlg-next').innerText = shopDialogueIndex === list.length - 1 ? '結束' : '下一句';
 }
 function buyShopItem(item) {
   if (musicInspiration < item.cost) { showShopToast(`音樂靈感不足（需要 ${item.cost} 點）`); return; }
