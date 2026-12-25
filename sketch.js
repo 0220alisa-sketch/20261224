@@ -1132,7 +1132,12 @@ function mousePressed() {
     if (mouseX >= box.x && mouseX <= box.x + box.w && mouseY >= box.y && mouseY <= box.y + box.h) { buyShopItem(box.item); break; }
   }
 }
-function windowResized() { resizeCanvas(windowWidth, windowHeight); }
+function windowResized() {
+  resizeCanvas(windowWidth, windowHeight);
+  if (rhythmOverlayEl && rhythmOverlayEl.style.display === 'flex') {
+    initRhythmScenery();
+  }
+}
 
 // ===== 音遊雪地透視街景＋右上/左下飛彈攻擊特效 & 蹦音效 =====
 function initRhythmScenery() {
